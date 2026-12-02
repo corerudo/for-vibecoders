@@ -52,7 +52,8 @@ handle = IM.new_global_before_handler(
 )
 ```
 
-Alternatively, `IntentsManager.new_global_before_handler` accepts keyword arguments for filters directly.
+> [!IMPORTANT]
+> Per the SDK stubs (`stubs/intents.pyi`), `new_global_before_handler` / `new_global_after_handler` accept a **single positional `HandlerInfo` argument only** — they do not take filter keyword arguments directly.
 
 ### 2. `after` Handler
 
@@ -75,7 +76,10 @@ handle = IM.new_global_after_handler(
 
 ## Registering via `BasePlugin`
 
-When working inside a `BasePlugin` subclass, use `self.add_intent_hook`:
+When working inside a `BasePlugin` subclass, use `self.add_intent_hook`. Per the stubs (`stubs/base_plugin.pyi`):
+
+- `add_intent_hook(info: IntentsManager.HandlerInfo, type: IntentHookType)` — takes a `HandlerInfo` plus an `IntentHookType` enum value (`BEFORE` / `AFTER`), and returns a handle (usable as the id below).
+- `remove_intent_hook(handler_id: IntentsManager.HandlerHandle | str)` — accepts either the returned handle or its string id.
 
 ```python
 from base_plugin import BasePlugin, IntentHookType
@@ -95,7 +99,7 @@ class MyLinkPlugin(BasePlugin):
         self.logger.info("Intercepted t.me link: %s", url)
 
     def on_plugin_unload(self):
-        if hasattr(self, "handler_id") and self.handler_id:
+        if getattr(self, "handler_id", None):
             self.remove_intent_hook(self.handler_id)
 ```
 
@@ -109,14 +113,17 @@ Both `new_global_before_handler` and `new_global_after_handler` support granular
 |---|---|---|---|
 | `scheme` | `str` | Matches `intent.data.scheme` | `"tg"`, `"https"` |
 | `host` | `str` | Matches `intent.data.host` | `"t.me"`, `"resolve"`, `"join"` |
-| `path` | `str` | Matches path or regex | `"/c/.*"` |
+| `path` | `str` | Matches the intent's data path. Supports `{var}` placeholder segments (see note below) | `"/c/{chat_id}"` |
 | `required_path_args_names` | `List[str]` | Requires specific URL query parameter names | `["id"]`, `["token"]` |
 | `action` | `str` | Intent action string | `"android.intent.action.VIEW"` |
 | `whitelist_flags` | `List[int]` | Required intent flags | `[Intent.FLAG_ACTIVITY_NEW_TASK]` |
 | `blacklist_flags` | `List[int]` | Forbidden intent flags | |
 | `type` | `str` | MIME type string | `"text/plain"` |
 | `categories` | `List[str]` | Intent category names | `["android.intent.category.BROWSABLE"]` |
-| `priority` | `int` | Execution order (higher numbers run earlier) | `10` |
+| `priority` | `int` | Execution order — **lower numbers run earlier** (default `0`) | `10` |
+
+> [!NOTE]
+> The public `HandlerInfo.path` field is a plain path pattern; the official docs describe matching via `{name}` placeholders, not raw regex. Internally the engine compiles patterns to a `path_regex` (visible only in the private `_HandlerInfo` dataclass in the stubs), but you should not pass a regex string as `path`.
 
 ---
 
