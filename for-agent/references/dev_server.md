@@ -6,7 +6,7 @@ Connect desktop tools to exteraGram via ADB to push plugin updates, trigger relo
 
 ## Overview
 
-The exteraGram Plugin SDK includes an internal TCP/IPC server (`dev_server`) designed for local developer tooling. It allows:
+The exteraGram Plugin SDK includes an internal IPC server (`dev_server`) designed for local developer tooling. It allows:
 - Querying installed plugins and their state.
 - Live reloading plugins without restarting exteraGram.
 - Installing, removing, and pushing `.py` and `.elyx` plugins.
@@ -19,21 +19,21 @@ The exteraGram Plugin SDK includes an internal TCP/IPC server (`dev_server`) des
 
 ## Connecting via ADB
 
-The server binds to the Android device loopback interface on port `42690`.
+Since exteraGram 13.x, the server listens on an Android **local abstract socket** named `exteragram_devserver` (no TCP port is bound on the device).
 
-Forward the port to your PC:
+Forward it to your PC over ADB:
 ```bash
 adb devices
-adb forward tcp:42690 tcp:42690
+adb forward tcp:42690 localabstract:exteragram_devserver
 ```
 
-Desktop tools then connect to `127.0.0.1:42690`.
+Desktop tools then connect to `127.0.0.1:42690` on the PC side.
 
 ---
 
 ## Protocol & Message Format
 
-Communication takes place over a raw TCP socket exchanging line-delimited UTF-8 JSON objects.
+Communication takes place over a raw socket exchanging line-delimited UTF-8 JSON objects.
 
 Every request must include:
 - `@`: command name string
@@ -76,7 +76,7 @@ Response:
 
 If using Elyx:
 ```bash
-adb forward tcp:42690 tcp:42690
+adb forward tcp:42690 localabstract:exteragram_devserver
 elyb dev
 ```
 `elyb dev` automatically connects to `127.0.0.1:42690`, watches your plugin directory for changes, builds deltas, and sends reload requests.

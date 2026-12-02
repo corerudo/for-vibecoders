@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "for-vibecoders",
-  "description": "Practical analyses, examples, and official SDK stubs for ExteraGram 12.5.1+ / AyuGram plugins (Python, Chaquopy, Xposed-style & partial hooks, Elyx, multi-account).",
+  "description": "Practical analyses, examples, and official SDK stubs for ExteraGram 13.2.2+ / AyuGram plugins (Python, Chaquopy, Xposed-style & partial hooks, Elyx, multi-account).",
   "folders": [
     "allpg",
     "for-agent",
@@ -12,7 +12,7 @@
   ],
   "rules": [
     "This repo contains practical examples, plugin analyses, and comprehensive SDK references/stubs for exteraGram/AyuGram plugin development.",
-    "Target environment: exteraGram 12.5.1+ (intents 12.6.4+), Python 3.11 (Chaquopy), SDK 1.4.4.3+ / 1.4.6.x (stable & beta builds from exteraSquad/plugins-pysdk-builds).",
+    "Target environment: exteraGram 13.2.2+ (intents 12.6.4+), Python 3.11 (Chaquopy), SDK 1.4.6.5 stable (source now in exteraSquad/exteraGram, folder plugins-pysdk).",
     "Always consult for-agent/SKILL.md and stubs/ for exact API definitions, multi-account scoping rules (self.client(account)), logging (self.logger), and Elyx multi-file structures.",
     "Class and method names can change between app versions (R8), so verify them against target Telegram sources or decompiled exteraGram."
   ]

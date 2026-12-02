@@ -14,8 +14,8 @@ __author__ = "@immat0x1"
 __version__ = "1.0.0"
 __icon__ = "exteraPlugins/1"
 __category__ = ["chats", "tools"]
-__app_version__ = ">=12.5.1"
-__sdk_version__ = ">=1.4.4.3"
+__app_version__ = ">=13.2.2"
+__sdk_version__ = ">=1.4.6.5"
 __requirements__ = ["mpmath", "tinydb"]
 ```
 
@@ -35,13 +35,13 @@ Supported metadata keys:
   - `"integrations"`: AI, translators, and external services.
   - `"fun"`: Games, jokes, and entertainment.
   - `"libraries"`: Shared code that other plugins depend on.
-- `__app_version__`: Target app version requirement (e.g. `">=12.5.1"`). Supports `>=`, `<=`, `==`, `>`, `<`.
-- `__sdk_version__`: Required minimum plugin SDK version (e.g. `">=1.4.4.3"`).
+- `__app_version__`: Target app version requirement (e.g. `">=13.2.2"`). Supports `>=`, `<=`, `==`, `>`, `<`.
+- `__sdk_version__`: Required minimum plugin SDK version (e.g. `">=1.4.6.5"`).
 - `__requirements__`: List of pure-Python PyPI packages installed automatically (see `pip_dependencies.md`).
 
 Legacy compatibility: `__min_version__` is still accepted, treated as `__app_version__ = ">=..."`.
 
-**SDK Baseline:** Targets the current `1.4.4.3+` / `1.4.6.x` API surface and expects `exteraGram 12.5.1+` (with intents on `12.6.4+`).
+**SDK Baseline:** Targets the current `1.4.6.5` (stable) API surface and expects `exteraGram 13.2.2+` (with intents on `12.6.4+`). The SDK source lives inside the main exteraGram repository (`exteraSquad/exteraGram`, folder `plugins-pysdk`).
 
 ## Basic Structure
 
@@ -53,8 +53,8 @@ from base_plugin import BasePlugin
 __id__ = "weather"
 __name__ = "Weather"
 __category__ = "tools"
-__app_version__ = ">=12.5.1"
-__sdk_version__ = ">=1.4.4.3"
+__app_version__ = ">=13.2.2"
+__sdk_version__ = ">=1.4.6.5"
 
 
 class WeatherPlugin(BasePlugin):

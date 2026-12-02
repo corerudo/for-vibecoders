@@ -4,7 +4,7 @@
 
 ### Install a compatible app build
 
-Use a build of exteraGram or AyuGram with plugin support enabled; treat `exteraGram 12.5.1+` as the practical baseline for this SDK (with `intents` requiring `12.6.4+`). Test builds are published in the official beta channel (`t.me/exteraGramCI`).
+Use a build of exteraGram or AyuGram with plugin support enabled; treat `exteraGram 13.2.2` as the minimum supported version for this SDK (with `intents` requiring `12.6.4+`). Test builds are published in the official beta channel (`t.me/exteraGramCI`).
 
 ### Enable the plugin engine
 
@@ -44,8 +44,8 @@ __author__ = "Your Name"
 __version__ = "1.0.0"
 __icon__ = "exteraPlugins/1"
 __category__ = "tools"
-__app_version__ = ">=12.5.1"
-__sdk_version__ = ">=1.4.4.3"
+__app_version__ = ">=13.2.2"
+__sdk_version__ = ">=1.4.6.5"
 
 
 class HelloWorldPlugin(BasePlugin):
@@ -57,7 +57,7 @@ class HelloWorldPlugin(BasePlugin):
 Connect the phone to the PC via USB and ensure ADB is working:
 ```bash
 adb devices
-adb forward tcp:42690 tcp:42690
+adb forward tcp:42690 localabstract:exteragram_devserver
 ```
 
 With `elyb dev` (see `elyx.md`) or custom tools talking to `DevServer` (see `dev_server.md`), you can push code and hot-reload plugins instantly without restarting the app.
@@ -104,7 +104,7 @@ VS Code `launch.json`:
 - `client_utils` — requests, multi-account helpers (`AccountClient`, `self.client(account)`), queues, sending/editing messages.
 - `intents` — `IntentsManager` for handling custom schemes, `t.me` links, and Android intents.
 - `log_utils` — `self.logger` (`Logger`), `LogLevel`, dumps, timers, logcat tags `plugin.<id>`.
-- `dev_server` — internal development server on `127.0.0.1:42690` for reload and live synchronization.
+- `dev_server` — internal development server exposed as an Android local abstract socket (`exteragram_devserver`, forwarded over ADB to `127.0.0.1:42690`) for reload and live synchronization.
 - `elyx` (`elyxcore`) — multi-file plugin framework (`strings`, `assets`, `settings`, `refmap`).
 - `android_utils` — UI thread helpers, listener wrappers, clipboard.
 - `file_utils` — directories and file I/O helpers.

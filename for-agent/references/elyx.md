@@ -63,8 +63,8 @@ author: "@your_name"
 version: "1.0.0"
 icon: "exteraPlugins/1"
 category: "tools"
-app_version: ">=12.5.1"
-sdk_version: ">=1.4.4.3"
+app_version: ">=13.2.2"
+sdk_version: ">=1.4.6.5"
 requirements:
   - "mpmath"
   - "tinydb"
@@ -196,7 +196,7 @@ elyb dev
 ### Hot Reload with `elyb dev`
 When connected via ADB:
 ```bash
-adb forward tcp:42690 tcp:42690
+adb forward tcp:42690 localabstract:exteragram_devserver
 elyb dev
 ```
 Any file change in your project directory is packaged and pushed over the DevServer connection to exteraGram instantly, triggering a reload without app restart.

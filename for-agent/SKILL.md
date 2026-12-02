@@ -7,7 +7,7 @@ description: Use this skill whenever writing, editing, debugging, or explaining 
 
 Reference for building Python plugins for the **exteraGram** and **AyuGram** Telegram clients. Plugins run inside the app through a built-in plugin engine powered by Chaquopy (Python-Java interop) and support Xposed-style method hooking and instruction-level partial hooking.
 
-**Baseline for this SDK tree:** SDK version `1.4.4.3+` / `1.4.6.4-stable` / `1.4.6.5-beta`, Python `3.11`, minimum app version `exteraGram 12.5.1+`.
+**Baseline for this SDK tree:** SDK version `1.4.6.5` (stable), Python `3.11`, minimum app version `exteraGram 13.2.2`. The SDK source now lives inside the main exteraGram repository (`exteraSquad/exteraGram`, folder `plugins-pysdk`).
 
 Official Type Stubs (`.pyi`) are available in the repository under [`./stubs/`](../stubs/) for complete IDE typing and autocompletion.
 
@@ -57,7 +57,7 @@ Read [`references/plugin_class.md`](references/plugin_class.md) and [`references
 - [`references/multi_account.md`](references/multi_account.md) — multi-account rules, background account events, `self.client(account)`, `get_client(account)`, and `account_scope`.
 - [`references/logging.md`](references/logging.md) — `self.logger` (`log_utils.Logger`), levels, `dump`, `timed`, exception handling, and logcat filtering.
 - [`references/intents.md`](references/intents.md) — `IntentsManager` (exteraGram 12.6.4+), link interception (`tg://`, `t.me`), URL parsing, global before/after handlers.
-- [`references/dev_server.md`](references/dev_server.md) — internal TCP development server (`127.0.0.1:42690`), ADB port forward, hot reload, and remote debugging with `debugpy`.
+- [`references/dev_server.md`](references/dev_server.md) — internal development server on the Android local abstract socket `exteragram_devserver` (forwarded via ADB to `127.0.0.1:42690`), hot reload, and remote debugging with `debugpy`.
 - [`references/plugin_settings.md`](references/plugin_settings.md) — full settings UI system: built-in controls, parameter table, custom rows via `Custom`/`SimpleSettingFactory`, when to escalate to Class Proxy.
 - [`references/client_utils.md`](references/client_utils.md) — `AccountClient`, background queues (`run_on_queue`), sending raw Telegram requests (`send_request`), sending/editing messages and media, controller/fragment accessors, `NotificationCenterDelegate`, bulletins.
 - [`references/android_utils.md`](references/android_utils.md) — UI-thread helpers (`run_on_ui_thread`), Java listener wrappers (`R`, `OnClickListener`, `OnLongClickListener`), clipboard.
