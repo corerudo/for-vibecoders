@@ -16,8 +16,8 @@ __author__ = "Your Name"
 __version__ = "1.0.0"
 __icon__ = "exteraPlugins/1"
 __category__ = "tools"
-__app_version__ = ">=12.5.1"
-__sdk_version__ = ">=1.4.4.3"
+__app_version__ = ">=13.2.2"
+__sdk_version__ = ">=1.4.6.5"
 
 
 class HelloWorldPlugin(BasePlugin):
@@ -39,8 +39,8 @@ __author__ = "Your Name"
 __version__ = "1.0.0"
 __icon__ = "exteraPlugins/1"
 __category__ = "tools"
-__app_version__ = ">=12.5.1"
-__sdk_version__ = ">=1.4.4.3"
+__app_version__ = ">=13.2.2"
+__sdk_version__ = ">=1.4.6.5"
 
 
 DEFAULT_TEMPLATE = "Hello, {name}!"

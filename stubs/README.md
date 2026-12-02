@@ -3,8 +3,8 @@
 Официальные файлы типизации (Type Stubs) Python SDK для плагинов **exteraGram** и **AyuGram**.
 
 ## Источник
-- Собрано и сгенерировано из официального репозитория сборок SDK: [`exteraSquad/plugins-pysdk-builds`](https://github.com/exteraSquad/plugins-pysdk-builds)
-- Версия SDK: `1.4.6.5-beta` / `1.4.6.4-stable`
+- Собрано и сгенерировано из исходников exteraGram, папка [`plugins-pysdk/src`](https://github.com/exteraSquad/exteraGram/tree/main/plugins-pysdk/src) (SDK включён в основной репозиторий exteraGram начиная с 1.4.6.5)
+- Версия SDK: `1.4.6.5` (stable)
 - Официальная документация: [plugins.exteragram.app](https://plugins.exteragram.app)
 
 ## Состав модулей

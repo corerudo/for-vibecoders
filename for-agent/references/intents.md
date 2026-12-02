@@ -3,7 +3,7 @@
 Register global `before` and `after` handlers for Telegram deep links, t.me URLs, and Android intents.
 
 > [!NOTE]
-> `IntentsManager` requires **exteraGram 12.6.4+ (build 66999+)** and SDK **1.4.4.3+**.
+> `IntentsManager` requires **exteraGram 12.6.4+ (build 66999+)** and SDK **1.4.6.5**.
 
 ---
 
