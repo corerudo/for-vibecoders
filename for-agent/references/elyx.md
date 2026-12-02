@@ -4,6 +4,9 @@ Elyx is the modern, structured plugin format for **exteraGram** and **AyuGram**.
 
 An Elyx plugin archive has an `.elyx` or `.eaf` extension (ZIP-compatible) and supports multiple Python modules, separate asset/image files, standalone localization files (`.yml`), bundled wheel dependencies, and live reload during desktop development.
 
+> [!NOTE]
+> `.elyx` is the primary/current archive extension; `.eaf` is a legacy/alternative extension recognized by the loader. Both are ZIP-compatible and use the same layout described below.
+
 ---
 
 ## When to Use Elyx vs Single-file Plugin
