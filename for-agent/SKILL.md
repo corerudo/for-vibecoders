@@ -11,6 +11,9 @@ Reference for building Python plugins for the **exteraGram** and **AyuGram** Tel
 
 Official Type Stubs (`.pyi`) are available in the repository under [`./stubs/`](../stubs/) for complete IDE typing and autocompletion.
 
+> [!IMPORTANT]
+> **Sources of truth:** both the official documentation (plugins.exteragram.app/docs) and the type stubs in [`./stubs/`](../stubs/) are authoritative. Some APIs exist only in the stubs and are not yet covered by the docs site (e.g. partial/instruction-level hooking — `hook_call_site`, `hook_field_read`/`hook_field_write`, `hook_string_constant`, `hook_return_value`, `unhook_partial`; and the `on_long_click` field of `MenuItemData`). These are valid, supported APIs — consult the stubs and [`references/xposed_hooking.md`](references/xposed_hooking.md) / [`references/plugin_class.md`](references/plugin_class.md) when using them. Where a doc page and the stubs appear to conflict, prefer the stub signatures (they mirror the actual runtime code).
+
 ## Before writing any plugin code
 
 Read [`references/plugin_class.md`](references/plugin_class.md) and [`references/first_plugin.md`](references/first_plugin.md) first — they cover metadata rules, hook registration, and logging. If building a multi-file plugin with assets or localization, read [`references/elyx.md`](references/elyx.md). For sending messages or reacting to events across accounts, read [`references/multi_account.md`](references/multi_account.md).
