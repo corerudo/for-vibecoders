@@ -7,8 +7,13 @@
     "for-agent",
     "stubs"
   ],
-  "excludeFolders": [
-    "allpg/jaxtools"
+  "excludeFiles": [
+    "README.md",
+    "LICENSE",
+    "plugins-index.md",
+    "repo-plus-context7.md",
+    ".github/FUNDING.yml",
+    ".github/workflows/notify.yml"
   ],
   "rules": [
     "This repo contains practical examples, plugin analyses, and comprehensive SDK references/stubs for exteraGram/AyuGram plugin development.",
