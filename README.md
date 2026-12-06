@@ -23,6 +23,7 @@ you can also hit me up on tg ([@jaxbastard](https://t.me/jaxbastard)) and i'll a
 | [`plugins-index.md`](https://github.com/corerudo/for-vibecoders/blob/main/plugins-index.md) | перепись всех имеющихся в репозитории плагинов и анализов | full inventory of all plugins and analyses in the repository |
 | [`repo-plus-context7.md`](https://github.com/corerudo/for-vibecoders/blob/main/repo-plus-context7.md) | почему репо + context7 лучше использовать вместе | why repo + context7 work better together |
 | [`context7.json`](https://github.com/corerudo/for-vibecoders/blob/main/context7.json) | настройки индексации репо в context7 | config for indexing this repo in context7 |
+| [`for pull requests`](https://github.com/corerudo/for-vibecoders/tree/main/for%20pull%20requests) | содержит файлы для тех, кто хочет делать pull requests | contains files for those who want to make pull requests |
 
 ---
 
